@@ -222,7 +222,7 @@ compare.to.best <- function(lmodel,term,confidence=.95,lowisbest=FALSE)
 		result <- rbind(c(0,NA),result)
 	}
 	labs <- names(ests)
-	bestlab <- levels(model.frame(lmodel)[,term])[maxindex]
+	bestlab <- levels(contrast.model.frame(lmodel)[,term])[maxindex]
 	siglab <- rep(" ",termlevels-1)
 	siglab[signif] <- "*"
 	if(lowisbest)
