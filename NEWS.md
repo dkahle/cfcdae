@@ -16,6 +16,10 @@ is also marked with a comment at the place it was made.
   parenthesis let values that round up, such as 3.7, through; they were then
   silently truncated (#2).
 
+* Recover the fixed-effect frame, fitted contrasts and retained observation
+  rows for the documented `nlme::lme()` support in the contrast functions (#4).
+  The implementation and regression were assisted by OpenAI Codex.
+
 ## Package metadata
 
 * `DESCRIPTION`: Gary Oehlert remains author and maintainer. David Kahle is
@@ -29,8 +33,6 @@ is also marked with a comment at the place it was made.
 * `compare.to.control()` and `compare.to.best()` stop with "errordf must be a
   positive integer" when the Kenward-Roger degrees of freedom are genuinely
   fractional, as they usually are for unbalanced mixed models (#3).
-* The contrast-based functions do not work on `nlme::lme` fits. Use
-  `lme4::lmer()` instead (#4).
 
 # cfcdae 1.4-11
 

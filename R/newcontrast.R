@@ -189,7 +189,7 @@ linear.contrast.common <- function(lmodel,term,contr.coefs,confidence,
 		contr.coefs <- contr.coefs[,-controlpairs]
 	}
 
-	labels=levels(model.frame(lmodel)[,termname])
+	labels=levels(contrast.model.frame(lmodel)[,termname])
 	if(!is.null(contr.labels) && is.character(contr.labels) &&
 	length(contr.labels) == ncol(contr.coefs))
 	{
@@ -299,7 +299,7 @@ linear.contrast.default <- function(lmodel,term,contr.coefs,confidence=.95,
 	}
 
 	byvarname <- as.character(substitute(byvar))
-	byvar <- eval(substitute(byvar),model.frame(lmodel))
+	byvar <- eval(substitute(byvar),contrast.model.frame(lmodel))
 	byvarno <- -1
 	byvarlevels <- 1
 
@@ -323,7 +323,11 @@ linear.contrast.default <- function(lmodel,term,contr.coefs,confidence=.95,
 				contr.list[modelstuff$all.var.names[i]] <- "contr.sum"
 			}
 		}
-		lmodel <- update(lmodel,~.+1,contrasts=contr.list)
+		if (useclass == "lme") {
+			lmodel <- contrast.refit.lme(lmodel, contr.list)
+		} else {
+			lmodel <- update(lmodel,~.+1,contrasts=contr.list)
+		}
 		modelstuff <- extract.model.bits(lmodel)
 	}
 	# check for intercept
@@ -333,7 +337,7 @@ linear.contrast.default <- function(lmodel,term,contr.coefs,confidence=.95,
 	}
 
 	# check for Scheffe style parameterization
-	modmat <- model.matrix(lmodel)
+	modmat <- contrast.model.matrix(lmodel)
 	if(!modelstuff$all.contr.sum)
 	{
 		stop("linear.contrast requires all R-contrasts (parameterizations) to be contr.sum,\ntry options(contrasts=c('contr.sum','contr.poly'))")
@@ -463,7 +467,7 @@ linear.contrast.default <- function(lmodel,term,contr.coefs,confidence=.95,
 	}
 	# OK, now we can figure out if the contrast is actually estimable
 	# contrast coefficients must lie entirely in the row space of the model matrix
-	tmp <- qr(t(model.matrix(lmodel)))
+	tmp <- qr(t(contrast.model.matrix(lmodel)))
 	resid <- qr.resid(tmp,full.contr.coefs)
 	nonestimable <- apply(abs(resid),2,sum) > 1e-7
 

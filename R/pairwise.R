@@ -219,7 +219,7 @@ pairwise <- function(lmodel,term,confidence=.95,type="hsd")
 	groupings <- groupings[rks,]
 	title <- paste("Pairwise comparisons (",type,") of",term)
 	names(title) <- ""
-	result <- list(ests=ests,sds=sds,signif=signif,title=title,groupings=groupings,labels=levels(model.frame(lmodel)[,term]))
+	result <- list(ests=ests,sds=sds,signif=signif,title=title,groupings=groupings,labels=levels(contrast.model.frame(lmodel)[,term]))
 	attr(result,"class") <- "pairwise"
 	result
 }

@@ -88,7 +88,7 @@ model.effects.default <- function(lmodel,termname,data=NULL){
 	has.intercept <- modelstuff$has.intercept
 
 	# check for Scheffe style parameterization
-	modmat <- model.matrix(lmodel)
+	modmat <- contrast.model.matrix(lmodel)
 	if(!modelstuff$all.contr.sum)
 	{
 		stop("model.effects requires all R-contrasts (parameterizations) to be contr.sum, try options(contrasts=c('contr.sum','contr.poly'))")
